@@ -21,6 +21,9 @@ class TaskController extends Controller
             ->when($request->query('project_id'), function ($query, $projectId) {
                 $query->where('project_id', $projectId);
             })
+            ->when($request->filled('terminati'), function ($query) use ($request) {
+                $query->where('done', $request->boolean('terminati'));
+            })
             ->orderByDesc('created_at')
             ->paginate(10)
             ->withQueryString();                   // tiene q e project_id nei link
