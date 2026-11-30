@@ -33,7 +33,9 @@ return [
         [
             'match' => [
                 // Match only routes whose paths match this pattern (use * as a wildcard to match any characters). Example: 'users/*'.
-                'prefixes' => ['api/*'],
+                // Le rotte non hanno il prefisso /api (apiPrefix: '' in bootstrap/app.php),
+                // quindi si includono tutte; quelle che non sono dell'API si escludono sotto.
+                'prefixes' => ['*'],
 
                 // Match only routes whose domains match this pattern (use * as a wildcard to match any characters). Example: 'api.*'.
                 'domains' => ['*'],
@@ -47,6 +49,9 @@ return [
             // Exclude these routes even if they matched the rules above.
             'exclude' => [
                 // 'GET /health', 'admin.*'
+                'up',          // controllo di stato di Laravel (health: '/up')
+                'sanctum/*',   // /sanctum/csrf-cookie, registrata da Sanctum
+                'storage/*',   // /storage/{path}, registrata per il disco local
             ],
         ],
     ],

@@ -18,6 +18,8 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
-            fn (Request $request) => $request->is('/*') || $request->expectsJson(),
+            // Tutte le rotte sono API (web.php è disattivato e non c'è il prefisso /api):
+            // gli errori escono sempre in JSON, anche senza l'header Accept.
+            fn (Request $request) => true,
         );
     })->create();
