@@ -7,7 +7,7 @@ endpoints:
     custom: []
     httpMethods:
       - POST
-    uri: api/register
+    uri: register
     metadata:
       custom: []
       groupName: Endpoints
@@ -78,7 +78,7 @@ endpoints:
     custom: []
     httpMethods:
       - POST
-    uri: api/login
+    uri: login
     metadata:
       custom: []
       groupName: Endpoints
@@ -137,7 +137,7 @@ endpoints:
     custom: []
     httpMethods:
       - POST
-    uri: api/logout
+    uri: logout
     metadata:
       custom: []
       groupName: Endpoints
@@ -172,7 +172,7 @@ endpoints:
     custom: []
     httpMethods:
       - GET
-    uri: api/user
+    uri: user
     metadata:
       custom: []
       groupName: Endpoints
@@ -216,7 +216,7 @@ endpoints:
     custom: []
     httpMethods:
       - GET
-    uri: api/tasks
+    uri: tasks
     metadata:
       custom: []
       groupName: Endpoints
@@ -260,7 +260,7 @@ endpoints:
     custom: []
     httpMethods:
       - POST
-    uri: api/tasks
+    uri: tasks
     metadata:
       custom: []
       groupName: Endpoints
@@ -318,7 +318,11 @@ endpoints:
         name: due_date
         description: 'Must be a valid date.'
         required: false
+<<<<<<< HEAD
         example: '2026-11-30T11:33:14'
+=======
+        example: '2026-11-30T20:04:45'
+>>>>>>> 3b159a723d492511ae5471f8c290cf745e895195
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -351,7 +355,11 @@ endpoints:
       title: b
       notes: architecto
       done: true
+<<<<<<< HEAD
       due_date: '2026-11-30T11:33:14'
+=======
+      due_date: '2026-11-30T20:04:45'
+>>>>>>> 3b159a723d492511ae5471f8c290cf745e895195
       project_id: 16
       tag_ids:
         - 16
@@ -369,7 +377,7 @@ endpoints:
     custom: []
     httpMethods:
       - GET
-    uri: 'api/tasks/{id}'
+    uri: 'tasks/{id}'
     metadata:
       custom: []
       groupName: Endpoints
@@ -426,7 +434,7 @@ endpoints:
     httpMethods:
       - PUT
       - PATCH
-    uri: 'api/tasks/{id}'
+    uri: 'tasks/{id}'
     metadata:
       custom: []
       groupName: Endpoints
@@ -496,7 +504,11 @@ endpoints:
         name: due_date
         description: 'Must be a valid date.'
         required: false
+<<<<<<< HEAD
         example: '2026-11-30T11:33:14'
+=======
+        example: '2026-11-30T20:04:45'
+>>>>>>> 3b159a723d492511ae5471f8c290cf745e895195
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -529,7 +541,11 @@ endpoints:
       title: b
       notes: architecto
       done: false
+<<<<<<< HEAD
       due_date: '2026-11-30T11:33:14'
+=======
+      due_date: '2026-11-30T20:04:45'
+>>>>>>> 3b159a723d492511ae5471f8c290cf745e895195
       project_id: 16
       tag_ids:
         - 16
@@ -547,7 +563,7 @@ endpoints:
     custom: []
     httpMethods:
       - DELETE
-    uri: 'api/tasks/{id}'
+    uri: 'tasks/{id}'
     metadata:
       custom: []
       groupName: Endpoints
@@ -594,7 +610,7 @@ endpoints:
     custom: []
     httpMethods:
       - GET
-    uri: api/projects
+    uri: projects
     metadata:
       custom: []
       groupName: Endpoints
@@ -638,7 +654,7 @@ endpoints:
     custom: []
     httpMethods:
       - GET
-    uri: api/tags
+    uri: tags
     metadata:
       custom: []
       groupName: Endpoints

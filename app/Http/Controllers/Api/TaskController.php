@@ -23,6 +23,7 @@ class TaskController extends Controller
             })
             ->when($request->has('completed'), function ($query) use ($request) {
                 $query->where('done', $request->boolean('completed'));
+
             })
             ->orderByDesc('created_at')
             ->paginate(10)
