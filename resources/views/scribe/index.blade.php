@@ -115,7 +115,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: November 28, 2026</li>
+        <li>Last updated: November 30, 2026</li>
     </ul>
 </div>
 
@@ -908,7 +908,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"title\": \"b\",
     \"notes\": \"architecto\",
     \"done\": true,
-    \"due_date\": \"2026-11-28T14:19:06\",
+    \"due_date\": \"2026-11-30T11:33:14\",
     \"project_id\": 16,
     \"tag_ids\": [
         16
@@ -932,7 +932,7 @@ let body = {
     "title": "b",
     "notes": "architecto",
     "done": true,
-    "due_date": "2026-11-28T14:19:06",
+    "due_date": "2026-11-30T11:33:14",
     "project_id": 16,
     "tag_ids": [
         16
@@ -1086,10 +1086,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="due_date"                data-endpoint="POSTapi-tasks"
-               value="2026-11-28T14:19:06"
+               value="2026-11-30T11:33:14"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2026-11-28T14:19:06</code></p>
+<p>Must be a valid date. Example: <code>2026-11-30T11:33:14</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>project_id</code></b>&nbsp;&nbsp;
@@ -1295,8 +1295,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"title\": \"b\",
     \"notes\": \"architecto\",
-    \"done\": true,
-    \"due_date\": \"2026-11-28T14:19:06\",
+    \"done\": false,
+    \"due_date\": \"2026-11-30T11:33:14\",
     \"project_id\": 16,
     \"tag_ids\": [
         16
@@ -1319,8 +1319,8 @@ const headers = {
 let body = {
     "title": "b",
     "notes": "architecto",
-    "done": true,
-    "due_date": "2026-11-28T14:19:06",
+    "done": false,
+    "due_date": "2026-11-30T11:33:14",
     "project_id": 16,
     "tag_ids": [
         16
@@ -1482,7 +1482,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>true</code></p>
+<p>Example: <code>false</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>due_date</code></b>&nbsp;&nbsp;
@@ -1491,10 +1491,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="due_date"                data-endpoint="PUTapi-tasks--id-"
-               value="2026-11-28T14:19:06"
+               value="2026-11-30T11:33:14"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2026-11-28T14:19:06</code></p>
+<p>Must be a valid date. Example: <code>2026-11-30T11:33:14</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>project_id</code></b>&nbsp;&nbsp;

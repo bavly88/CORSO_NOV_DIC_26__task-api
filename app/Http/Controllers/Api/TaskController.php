@@ -12,7 +12,7 @@ class TaskController extends Controller
 {
     // GET /api/tasks
     // Solo i task dell'utente autenticato, con ricerca, filtro per progetto,
-    // ordinamento e paginazione.
+    // filtro per completamento (colonna 'done'), ordinamento e paginazione.
     public function index(Request $request)
     {
         $tasks = $request->user()->tasks()
@@ -21,9 +21,12 @@ class TaskController extends Controller
             ->when($request->query('project_id'), function ($query, $projectId) {
                 $query->where('project_id', $projectId);
             })
+            ->when($request->has('completed'), function ($query) use ($request) {
+                $query->where('done', $request->boolean('completed'));
+            })
             ->orderByDesc('created_at')
             ->paginate(10)
-            ->withQueryString();                   // tiene q e project_id nei link
+            ->withQueryString();                   // tiene q, project_id e completed nei link
 
         return TaskResource::collection($tasks);
     }
@@ -33,13 +36,8 @@ class TaskController extends Controller
     {
         $data = $request->validated();
 
-        // create() usa i $fillable. user_id NON è fillable: lo mette la relazione
-        // tasks() dell'utente, non il client.
         $task = $request->user()->tasks()->create($data);
-
-        // Tag della relazione N-N (array di id, può mancare).
         $task->tags()->sync($data['tag_ids'] ?? []);
-
         $task->load(['project', 'tags']);
 
         return (new TaskResource($task))
@@ -64,8 +62,6 @@ class TaskController extends Controller
 
         $task->update($request->validated());
 
-        // Se il client manda tag_ids, aggiorno la relazione. Se non la manda
-        // affatto, lascio i tag come stanno.
         if ($request->has('tag_ids')) {
             $task->tags()->sync($request->validated()['tag_ids'] ?? []);
         }
@@ -82,12 +78,9 @@ class TaskController extends Controller
 
         $task->delete();
 
-        // 204 No Content: cancellato, niente da restituire.
         return response()->noContent();
     }
 
-    // Il route model binding trova il task per id SENZA guardare il proprietario.
-    // Qui blocco con 403 se il task non è dell'utente autenticato.
     private function authorizeOwner(Request $request, Task $task): void
     {
         abort_if(
